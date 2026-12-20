@@ -1,11 +1,10 @@
-function Employee({name,age,department,salary}){
+function Employee(props){
     return (
         <div>
-            <h2>Employee: </h2>
-            <p>name: {name}</p>
-            <p>age: {age}</p>
-            <p>department: {department}</p>
-            <p>salary: {salary}</p>
+            <h2>Employee id:{props.id} </h2>
+            <p> Employee name: {props.name}</p>
+            <p>department: {props.department}</p>
+
         </div>
     )
 }

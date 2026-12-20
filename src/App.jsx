@@ -8,18 +8,7 @@ import EmployeeList from './components/EmployeeList';
 function App() {
     return (
         <div>
-            <Employee
-                name="Ravivarma"
-                age={24}
-                department="General"
-                salary={25000}
-            />
-
-            <Student name="Hariharan" />
-      
-            <LeaveCounter />
-           <EmployeeInput/>
-           <Attendance/>
+           
            <EmployeeList/>
         </div>
     );
