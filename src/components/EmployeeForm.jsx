@@ -1,22 +1,58 @@
 import {useState} from 'react';
-function EmployeeForm() {
-   const[employeeName,setEmployeeName] = useState("");
-   const[department,setDepartment] = useState("");
-   function handler(event){
-    event.preventDefault();
-    alert(`Employee: ${employeeName}, Department: ${department}`);
-   } 
-   return(
-    <div>
-       <form onSubmit={handler}>
-       <h3>Employee Name : <input  value ={employeeName} type ="text" placeholder="Enter user Name" onChange ={(event)=> setEmployeeName(event.target.value)}/></h3>
-       <p>{employeeName}</p>
-       <h3>Department : <input value ={department} type ="text" placeholder ="department Name" onChange ={(event)=>setDepartment(event.target.value)}/></h3> 
-       <p>{department}</p>
-       <button onClick ={handler}>Submit</button>
-       </form>
-    </div>
+function EmployeeForm(){
 
-    )
+const[Employee,setEmployee]= useState([{id:101,name:"Hariharan",dep:"Java"}]);
+const[employeeName,setEmployeeName] =useState("");
+const[department,setDepartment] = useState();
+function handleSubmit(event){
+event.preventDefault();
+const newEmployee={
+ id:Date.now(),
+ name:employeeName,
+ dep:department,
+}; 
+setEmployee(prEmployee=>[
+...prEmployee,newEmployee]
+);
+
+setEmployeeName("");
+setDepartment("");
 }
-export default EmployeeForm
+
+
+
+
+return(
+<div>
+<form onSubmit={handleSubmit}>
+<input 
+value={employeeName}
+type ="text"
+placeholder="Enter your name"
+onChange ={(e)=>setEmployeeName(e.target.value)
+
+}/>
+<input
+
+  value={department}
+placeholder="Enter your department name"
+ type ="text"
+
+onChange ={(e)=>setDepartment(e.target.value)
+}/>
+<button type= "submit">Submit</button>
+
+
+</form>
+{Employee.map((emp) => (
+ <div key={emp.id}>
+ <p>Name: {emp.name}</p>
+ <p>Department: {emp.dep}</p>
+ </div>
+))}
+</div>
+)
+
+
+}
+export default EmployeeForm;
